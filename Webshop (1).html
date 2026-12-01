@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Webshop</title>
+<style>
+:root{--pri:#0f766e;--bg:#f6f7f8;--tx:#14181b;--r:16px;--fs:16px;--cd:color-mix(in srgb,var(--bg) 88%,#fff);--bd:color-mix(in srgb,var(--tx) 14%,var(--bg));--mut:color-mix(in srgb,var(--tx) 55%,var(--bg));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.4 system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));touch-action:manipulation}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--bd)}
+header b{flex:1;font-size:1.3em}
+.btn{min-height:48px;border:0;border-radius:var(--r);background:var(--pri);color:#fff;font:inherit;font-weight:600;padding:0 16px;width:100%}
+.btn.s{width:auto;min-height:44px;padding:0 12px}.btn.g{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}.btn.d{background:#c0392b}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45}
+.w{padding:12px 14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.c .im{aspect-ratio:1;background:var(--bd) center/cover;display:flex;align-items:center;justify-content:center;font-size:40px}
+.c .t{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}.c small{color:var(--mut)}
+.pr{font-weight:700}
+input,select,textarea{width:100%;min-height:48px;border-radius:calc(var(--r)*.7);border:1px solid var(--bd);background:var(--cd);color:var(--tx);padding:10px 12px;font:inherit}
+label{display:block;margin:10px 0 4px;color:var(--mut);font-size:.9em}
+.ir{display:flex;gap:6px}.ir .btn{width:52px;padding:0}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--bg);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav{overflow-x:auto;scrollbar-width:none;gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}.nav::-webkit-scrollbar{display:none}.nav button{flex:1 0 auto;min-width:84px;min-height:58px;padding:6px 12px;border:0;border-radius:14px;background:none;color:var(--mut);font:inherit;font-size:.8em;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.nav button.on{color:var(--pri);font-weight:700;background:color-mix(in srgb,var(--pri) 12%,transparent)}header .btn{display:flex;align-items:center;justify-content:center}
+.ov{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end}
+.pn{width:100%;max-height:92%;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+.row{display:flex;gap:10px;align-items:center;background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);padding:8px;margin-bottom:8px}
+.row .th{width:56px;height:56px;border-radius:12px;background:var(--bd) center/cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px}
+.row .i{flex:1;min-width:0}.row .i b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:inherit}
+.chip.on{background:var(--pri);color:#fff}
+.fab{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;justify-content:space-between;align-items:center}
+.pv{width:100%;aspect-ratio:4/3;border-radius:var(--r);background:var(--bd) center/cover;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+video{width:100%;border-radius:var(--r);background:#000}
+.q{display:flex;gap:6px;align-items:center}.q button{width:44px;height:44px;border-radius:12px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:20px}
+.cen{max-width:420px;margin:8vh auto;padding:0 18px;text-align:center}.cen h1{font-size:2em;margin:0}
+.tabs{display:flex;gap:6px;margin:16px 0 8px}.tabs .chip{flex:1}
+.zw{width:100%;height:100%;overflow:auto}.zi{width:100%;height:100%;object-fit:contain;display:block}.zi.z{width:300%;height:auto;object-fit:initial}
+#nt{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:70;background:var(--tx);color:var(--bg);padding:14px;border-radius:14px;display:none;box-shadow:0 6px 20px #0006}
+#bz{position:fixed;inset:0;z-index:50;background:#000a;color:#fff;display:none;align-items:center;justify-content:center;font-size:1.2em}
+html{background:var(--bg)}
+body{background:transparent;font-family:var(--ff,system-ui,"Segoe UI",Roboto,sans-serif);-webkit-user-select:none;user-select:none;overscroll-behavior-y:contain}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+#bgl{position:fixed;inset:0;z-index:-2}#bgl img,#bgl video{width:100%;height:100%;object-fit:cover;display:block}
+#bgo{position:fixed;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) var(--ov,40%),transparent)}
+header{background:color-mix(in srgb,var(--hd,var(--bg)) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav{background:color-mix(in srgb,var(--nv,var(--bg)) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hero{height:150px;overflow:hidden;border-radius:0 0 var(--r) var(--r)}
+.c,.row{box-shadow:0 2px 8px #0000001a}.c:active{transform:scale(.98)}
+.btn{color:var(--bt,#fff)}.btn.g{color:var(--tx)}
+.btn:not(.g):not(.d){background-image:var(--btx,none);background-size:cover;background-position:center}
+html[data-sh=pill] .btn,html[data-sh=pill] .chip{border-radius:999px}
+html[data-sh=square] .btn,html[data-sh=square] .chip{border-radius:3px}
+html[data-sh=cut] .btn{border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.pr{color:var(--pc,inherit)}
+.grid.g3{grid-template-columns:repeat(3,1fr);gap:8px}.grid.g3 .c .t{padding:6px}.grid.g3 .c b{font-size:.85em}.grid.g3 .btn{min-height:40px;padding:0 6px;font-size:.85em}
+.grid.big{grid-template-columns:1fr}.grid.big .c .im{aspect-ratio:16/10}
+.lst{display:flex;flex-direction:column}
+@keyframes up{from{transform:translateY(30px);opacity:0}}.pn{animation:up .2s ease-out}
+html,body{max-width:100%}body{overflow-x:clip}
+body{overflow-wrap:anywhere;font-size:clamp(14px,var(--fs),22px)}
+img,video,svg,canvas{max-width:100%}
+.row>*,.grid>*,.c,.t,.i,.ir>*{min-width:0}
+select,input,textarea{max-width:100%}
+header{gap:6px;padding:8px 10px}header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+header small{max-width:22vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .btn.s{flex:none;min-width:44px;padding:0 10px}
+.ov,.pn{max-width:100vw}.fab{max-width:calc(100vw - 28px)}.cen{width:100%}
+.hero{height:clamp(90px,24vw,170px)}
+@media (max-width:380px){header small{display:none}.grid{gap:8px}.w{padding:10px}}
+</style></head><body><div id="bgl"></div><div id="bgo"></div><div id="app"></div><div id="md"></div><div id="pk"></div><div id="bz"></div><div id="dl"></div><div id="nt" onclick="this.style.display='none'"></div>
+<script>
+let CFG={url:"",key:"",admin:""};
+try{const h=location.hash.match(/cfg=([^&]+)/);if(h){const c=JSON.parse(atob(decodeURIComponent(h[1])));if(c.url&&c.key&&c.admin)localStorage.setItem("cfg",JSON.stringify(c));history.replaceState(null,"",location.pathname)}const q=localStorage.getItem("cfg");if(q)CFG={...CFG,...JSON.parse(q)}}catch(e){}
+const shareLink=()=>location.origin+location.pathname+"#cfg="+encodeURIComponent(btoa(JSON.stringify(CFG)));
+function setup(){$("#app").innerHTML=`<div class="cen"><h1>⚙️</h1><h2>Első beállítás</h2><p style="color:var(--mut)">Supabase → Project Settings → API</p><input id="cu" placeholder="Project URL (https://xxxx.supabase.co)" style="margin:6px 0"><input id="ck" placeholder="anon public kulcs" style="margin:6px 0"><input id="ca" type="email" placeholder="Admin e-mail (kisbetűvel)" style="margin:6px 0"><button class="btn" style="margin-top:8px" data-a="cfgsave">Mentés</button><button class="btn g" style="margin-top:8px" data-a="demo">🧪 Teszt mód (Supabase nélkül)</button><p><small style="color:var(--mut)">Vásárlóként elég megnyitni az admintól kapott linket.</small></p></div>`}
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ft=n=>(+n||0).toLocaleString("hu-HU")+" Ft",uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const B=m=>{const z=$("#bz");z.style.display=m?"flex":"none";z.textContent=m||""};
+const msg=e=>{try{const j=JSON.parse(e.message);return j.msg||j.error_description||j.message||e.message}catch(_){return e.message}};
+const note=m=>{const n=$("#nt");n.textContent=m;n.style.display="block";clearTimeout(n._t);n._t=setTimeout(()=>n.style.display="none",4500)};
+window.alert=note;
+const ask=m=>new Promise(r=>{const d=$("#dl");d.innerHTML=`<div class="ov" style="z-index:60;align-items:center;justify-content:center;padding:20px"><div class="pn" style="border-radius:20px;max-height:none;max-width:420px"><p style="margin:0 0 14px;font-size:1.1em">${esc(m)}</p><div style="display:flex;gap:8px"><button class="btn g" id="dn">Mégse</button><button class="btn" id="dy">Igen</button></div></div></div>`;$("#dn").onclick=()=>{d.innerHTML="";r(false)};$("#dy").onclick=()=>{d.innerHTML="";r(true)}});
+let db={cats:[],prods:[],orders:[],th:{pri:"#0f766e",bg:"#f6f7f8",tx:"#14181b",r:16,fs:16,name:"Webshop",logo:"🛍️",logoImg:"",music:{type:""}}};
+let tok=null,me=null,RT=null,EXP=0;
+const S={role:null,view:"shop",cat:null,q:"",cart:{},d:null,lt:"user",showAll:false,pg:0,f:{free:false,sort:"new",min:"",max:""},vw:{mode:"g2",per:12}};
+try{Object.assign(S.vw,JSON.parse(localStorage.getItem("vw")||"{}"))}catch(e){}
+const saveVw=()=>{try{localStorage.setItem("vw",JSON.stringify(S.vw))}catch(e){}};
+let DBM={categories:[],products:[],settings:[],orders:[],profiles:[],sales:[],files:{}};
+try{DBM={...DBM,...JSON.parse(localStorage.getItem("demodb")||"{}")}}catch(e){}
+const toBlob=d=>{const[h,b]=d.split(","),m=h.match(/:(.*?);/)[1],x=atob(b),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return new Blob([u],{type:m})};
+const idbo=new Promise(r=>{try{const q=indexedDB.open("demofiles",1);q.onupgradeneeded=()=>q.result.createObjectStore("f");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const idbw=async(k,v)=>{const d=await idbo;if(!d)return;return new Promise(r=>{const t=d.transaction("f","readwrite");v===null?t.objectStore("f").delete(k):t.objectStore("f").put(v,k);t.oncomplete=r;t.onerror=r})};
+const idbAll=async()=>{const d=await idbo;if(!d)return;return new Promise(r=>{const q=d.transaction("f").objectStore("f").openCursor();q.onsuccess=()=>{const c=q.result;if(c){DBM.files[c.key]=c.value;c.continue()}else r()};q.onerror=r})};
+async function F(url,o={}){if(!CFG.demo)return fetch(url,o);
+const u=new URL(url),p=u.pathname,m=(o.method||"GET").toUpperCase(),R=(b,st)=>new Response(b===undefined?null:JSON.stringify(b),{status:st||200});
+const sv=()=>{try{localStorage.setItem("demodb",JSON.stringify({...DBM,files:{}}))}catch(e){throw new Error("Betelt a teszt tárhely – törölj adatokat.")}};
+if(p.startsWith("/auth/")){const b=JSON.parse(o.body||"{}");if(p.endsWith("/recover")||p.endsWith("/user"))return R({});const em=(b.email||(b.refresh_token||"").replace("rt_","")).toLowerCase();return R({access_token:"demo",refresh_token:"rt_"+em,expires_in:86400,user:{id:"u_"+em,email:em}})}
+if(p.startsWith("/storage/")){const f=p.split("/object/media/")[1];if(m=="POST"){const du=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(o.body)});DBM.files[f]=du;await idbw(f,du)}else{delete DBM.files[f];await idbw(f,null)}sv();return R({})}
+const t=p.split("/rest/v1/")[1];
+if(t=="rpc/login_email"){const b=JSON.parse(o.body),x=DBM.profiles.find(r=>r.username.toLowerCase()==b.uname.toLowerCase()&&r.status!="deleted");return R(x?x.email:null)}
+if(t=="rpc/admin_delete_user"){const b=JSON.parse(o.body);DBM.profiles=DBM.profiles.filter(r=>r.user_id!=b.uid);sv();return R(undefined,204)}
+const key=t=="settings"?"k":t=="profiles"?"user_id":"id",rows=DBM[t];
+const fl=r=>[...u.searchParams].every(([k,v])=>["select","order"].includes(k)||(v.startsWith("eq.")?String(r[k])==v.slice(3):v.startsWith("in.")?v.slice(4,-1).split(",").includes(String(r[k])):true));
+if(m=="GET"){let l=rows.filter(fl);if((t=="orders"||t=="profiles")&&me&&me.email!=CFG.admin.toLowerCase())l=l.filter(r=>r.user_id==me.id);const od=u.searchParams.get("order");if(od){const[f,d]=od.split(".");l.sort((a,b)=>(a[f]>b[f]?1:a[f]<b[f]?-1:0)*(d=="desc"?-1:1))}return R(JSON.parse(JSON.stringify(l)))}
+if(m=="POST"){const b=JSON.parse(o.body);for(const x of[].concat(b)){const i=rows.findIndex(r=>r[key]==x[key]);if(i<0){if(t=="products")x.created=new Date().toISOString();if(t=="orders"){x.d=new Date().toISOString();(x.it||[]).forEach(i=>{const pr=DBM.products.find(r=>r.id==i.id);if(pr){const n=parseInt(pr.stock);if((isNaN(n)?1:n)<=i.q)pr.status="foglalt"}})}if(t=="sales")x.d=new Date().toISOString();if(t=="profiles"){x.status=x.status||"active";x.created=new Date().toISOString()}rows.push(x)}else Object.assign(rows[i],x)}sv();return R(undefined,201)}
+if(m=="PATCH"){const b=JSON.parse(o.body);rows.filter(fl).forEach(r=>Object.assign(r,b));sv();return R(undefined,204)}
+if(m=="DELETE"){DBM[t]=rows.filter(r=>!fl(r));sv();return R(undefined,204)}}
+/* ---------- Supabase ---------- */
+const H=(x={})=>({apikey:CFG.key,Authorization:"Bearer "+(tok||CFG.key),...x});
+async function api(p,o={}){let r=await F(CFG.url+p,{...o,headers:H(o.headers)});if(r.status==401&&RT&&!o._r&&!p.includes("/auth/")){try{await refresh()}catch(e){}r=await F(CFG.url+p,{...o,_r:1,headers:H(o.headers)})}const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null}
+const J={"Content-Type":"application/json"};
+const rest=(t,q="")=>api("/rest/v1/"+t+q);
+const ins=(t,o,u)=>api("/rest/v1/"+t,{method:"POST",headers:{...J,Prefer:(u?"resolution=merge-duplicates,":"")+"return=minimal"},body:JSON.stringify(o)});
+const del=(t,q)=>api("/rest/v1/"+t+q,{method:"DELETE"});
+const patch=(t,q,o)=>api("/rest/v1/"+t+q,{method:"PATCH",headers:J,body:JSON.stringify(o)});
+const pub=p=>p?(CFG.demo?(DBM.files[p]||""):CFG.url+"/storage/v1/object/public/media/"+p):"";
+async function up(p,b){const r=await F(CFG.url+"/storage/v1/object/media/"+p,{method:"POST",headers:H({"Content-Type":b.type||"application/octet-stream","x-upsert":"true"}),body:b});if(!r.ok)throw new Error(await r.text());return p}
+async function rm(p){if(!p)return;try{await F(CFG.url+"/storage/v1/object/media/"+p,{method:"DELETE",headers:H()})}catch(e){}}
+const persist=()=>{try{localStorage.setItem("sess",JSON.stringify({tok,me,RT,EXP,un:S.un}))}catch(e){}};
+function setTok(r){tok=r.access_token;RT=r.refresh_token||RT;EXP=Date.now()+(r.expires_in||3600)*1000-60000;me={id:r.user.id,email:r.user.email.toLowerCase()}}
+async function auth(reg,email,password){const r=await api(reg?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",headers:J,body:JSON.stringify({email,password})});if(!r.access_token)throw new Error("A regisztráció kész, de e-mail megerősítés kell (vagy kapcsold ki a Supabase Auth beállításában).");setTok(r);try{if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id:email,password,name:email}))}catch(e){}}
+async function refresh(){tok=null;const r=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:J,body:JSON.stringify({refresh_token:RT})});setTok(r);persist()}
+const lookup=async id=>id.includes("@")?id.toLowerCase():await api("/rest/v1/rpc/login_email",{method:"POST",headers:J,body:JSON.stringify({uname:id})});
+const DEFTPL=[{id:"t1",n:"Új termékek érkeztek",t:"Új termékek érkeztek! 🛍️\n{termék} – {ár}\nRészletek és rendelés: {link}"},{id:"t2",n:"Akció",t:"Akció! {termék} most {ár}.\nRendelés: {link}"}];
+async function loadAll(){const[c,p,s]=await Promise.all([rest("categories","?select=*&order=n"),rest("products","?select=*&order=created.desc"),rest("settings","?k=in.(theme,tpl)")]);db.cats=c;db.prods=p;const th=s.find(x=>x.k=="theme"),tp=s.find(x=>x.k=="tpl");if(th)db.th={...db.th,...th.v};db.tpl=tp?tp.v:JSON.parse(JSON.stringify(DEFTPL));theme()}
+async function loadOrders(){try{db.orders=await rest("orders","?select=*&order=d.desc")}catch(e){db.orders=[]}}
+let tt;const saveTheme=()=>{clearTimeout(tt);tt=setTimeout(()=>ins("settings",{k:"theme",v:db.th},1).catch(e=>alert("Design mentése sikertelen: "+msg(e))),400)};
+const FONTS={sys:'system-ui,"Segoe UI",Roboto,sans-serif',serif:'Georgia,"Times New Roman",serif',round:'ui-rounded,"Trebuchet MS","Segoe UI",sans-serif',mono:'"Courier New",ui-monospace,monospace',hand:'"Comic Sans MS","Segoe Print",cursive',bold:'Impact,"Arial Black",sans-serif'};
+const isV=p=>/\.(mp4|webm|mov|m4v)$/i.test(p||"");
+const mt=(p,th,st="")=>!p?"":isV(p)?`<video src="${pub(p)}" autoplay muted loop playsinline style="${st}"></video>`:`<img src="${pub(th?th_(p):p)}" alt="" style="${st}">`;
+function theme(){const r=document.documentElement,s=r.style,t=db.th,c=t.c||{};s.setProperty("--pri",t.pri);s.setProperty("--bg",t.bg);s.setProperty("--tx",t.tx);s.setProperty("--r",t.r+"px");s.setProperty("--fs",t.fs+"px");document.title=t.name;
+[["hd","--hd"],["nv","--nv"],["cd","--cd"],["bt","--bt"],["pc","--pc"]].forEach(([k,v])=>c[k]?s.setProperty(v,c[k]):s.removeProperty(v));
+s.setProperty("--ff",FONTS[t.font]||FONTS.sys);r.dataset.sh=t.shape||"round";t.btnTex&&t.btnTex.p?s.setProperty("--btx","url("+pub(t.btnTex.p)+")"):s.removeProperty("--btx");
+const e=$("#bgl");if(e){const h=t.bgm&&t.bgm.p?mt(t.bgm.p,0):"";if(e._h!==h){e.innerHTML=h;e._h=h}$("#bgo").style.setProperty("--ov",(t.bgOv??40)+"%")}}
+const cn=id=>db.cats.find(c=>c.id==id),topc=()=>db.cats.filter(c=>!c.parent),kids=id=>db.cats.filter(c=>c.parent==id);
+const label=id=>{const c=cn(id);return c?(c.parent&&cn(c.parent)?cn(c.parent).n+" › ":"")+c.n:"—"};
+const bg=i=>i?`style="background-image:url(${pub(th_(i))})"`:"";
+const bgd=d=>{const u=d.nimg||pub(th_(d.img));return u?`style="background-image:url(${u})"`:""};
+const logo=(big)=>db.th.logoImg?mt(db.th.logoImg,1,`width:${big?"96px":"1.6em"};height:${big?"96px":"1.6em"};border-radius:${big?"24px":"30%"};object-fit:cover`):db.th.logo;
+const hero=()=>db.th.cover&&db.th.cover.p?`<div class="hero">${mt(db.th.cover.p,0,"width:100%;height:100%;object-fit:cover")}</div>`:"";
+function catOpts(sel){return `<option value="">— Nincs —</option>`+db.cats.map(c=>`<option value="${c.id}" ${c.id==sel?"selected":""}>${esc(label(c.id))}</option>`).join("")}
+/* ---------- kép, kamera, mikrofon, zene ---------- */
+function resize(src,max,q,cb){const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",q))};i.src=src}
+const th_=p=>p?p.replace(/\.jpg$/,"_t.jpg"):p;
+async function upImg(dir,id,d){const full=toBlob(d),t=await new Promise(r=>resize(d,400,.7,r)),tb=toBlob(t),p=dir+"/"+id+"-"+Date.now()+".jpg";await up(p,full);await up(th_(p),tb);return p}
+const rmImg=async p=>{if(p){await rm(p);await rm(th_(p))}};
+let stream=null;const stopCam=()=>{stream&&stream.getTracks().forEach(t=>t.stop());stream=null};
+const fileToImg=f=>{const r=new FileReader();r.onload=()=>resize(r.result,1600,.75,d=>{$("#pk").innerHTML="";S.pcb(d)});r.readAsDataURL(f)};
+function pick(cb){S.pcb=cb;$("#pk").innerHTML=`<div class="ov"><div class="pn"><h3>Kép hozzáadása</h3><label class="btn g" style="display:flex;align-items:center;justify-content:center;margin:0 0 8px">📁 Tárhelyről<input id="fl" type="file" accept="image/*" hidden></label><button class="btn" style="margin-bottom:8px" data-a="cam">📷 Fényképezés</button><button class="btn g" data-a="pkx">Mégse</button></div></div>`;$("#fl").onchange=e=>e.target.files[0]&&fileToImg(e.target.files[0])}
+async function cam(){stopCam();S.fm=S.fm||"environment";$("#pk").innerHTML=`<div class="ov" style="background:#000;align-items:stretch"><div style="width:100%;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)"><video id="vd" autoplay playsinline muted style="flex:1;min-height:0;object-fit:cover;border-radius:0"></video><div class="ir" style="padding:12px"><button class="btn g" data-a="pkx" style="width:auto;padding:0 18px">✕</button><button class="btn" data-a="snap" style="flex:1;width:auto">⭕ Felvétel</button><button class="btn g" data-a="flip" style="width:auto;padding:0 18px">🔄</button></div></div></div>`;
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.fm,width:{ideal:1920},height:{ideal:1080}},audio:false});$("#vd").srcObject=stream}catch(e){stopCam();$("#pk").innerHTML=`<div class="ov"><div class="pn"><p>A kamera nem indult el (${esc(e.name||"hiba")}). Engedélyezd a kamerát a böngésző címsorában, vagy használd a telefon kameráját:</p><label class="btn" style="display:flex;align-items:center;justify-content:center">📷 Telefon kamera<input id="fl2" type="file" accept="image/*" capture="environment" hidden></label><button class="btn g" style="margin-top:8px" data-a="pkx">Mégse</button></div></div>`;$("#fl2").onchange=e=>e.target.files[0]&&fileToImg(e.target.files[0])}}
+function snap(){const v=$("#vd"),c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);stopCam();resize(c.toDataURL("image/jpeg",.92),1600,.75,d=>{$("#pk").innerHTML="";S.pcb(d)})}
+const au=new Audio();
+function toggleMus(){if(!au.paused){au.pause();return}const m=db.th.music||{};au.loop=m.type!="radio";au.src=m.type=="radio"?m.url:pub(m.path);au.play().catch(()=>alert("A zene nem játszható le."))}
+/* ---------- belépés ---------- */
+const lastUser=()=>{try{return localStorage.getItem("lu")||""}catch(e){return""}};
+const lastEmail=()=>{try{return localStorage.getItem("le")||""}catch(e){return""}};
+function login(){if(CFG.demo){$("#app").innerHTML=`${hero()}<div class="cen"><div style="font-size:64px">${logo(1)}</div><h1>${esc(db.th.name)}</h1><p style="color:var(--mut)">🧪 Teszt mód – jelszó nélkül</p><button class="btn" style="margin-top:12px" data-a="demo2" data-v="admin">Belépés adminként</button><button class="btn g" style="margin-top:10px" data-a="demo2" data-v="user">Belépés vásárlóként</button></div>`;return}const a=S.lt=="admin",r=S.lt=="reg";$("#app").innerHTML=`${hero()}<div class="cen"><div style="font-size:64px">${logo(1)}</div><h1>${esc(db.th.name)}</h1>${CFG.demo?`<small style="color:var(--mut)">🧪 Teszt mód · bármilyen jelszó (min. 6 karakter) jó · admin e-mail: admin@demo.hu</small>`:""}
+<div class="tabs"><button class="chip ${a?"":"on"}" data-a="lt" data-v="user">Vásárló</button><button class="chip ${a?"on":""}" data-a="lt" data-v="admin">Admin</button></div>
+<form id="lf" onsubmit="return false"><input id="un" name="username" autocomplete="username" placeholder="Felhasználónév" value="${esc(lastUser())}" style="margin:8px 0"><input id="em" type="email" name="email" autocomplete="email" placeholder="E-mail cím" value="${esc(lastEmail())}">
+<input id="pw" type="password" name="password" autocomplete="${r?"new-password":"current-password"}" placeholder="Jelszó (min. 6 karakter)" style="margin-top:8px">
+<button class="btn" type="submit" style="margin-top:12px" data-a="${r?"reg2":"go"}">${r?"Regisztrálok":"Belépés"}</button></form>
+${a?"":r?`<button class="btn g" style="margin-top:8px" data-a="lt" data-v="user">← Vissza a belépéshez</button>`:`<button class="btn g" style="margin-top:8px" data-a="lt" data-v="reg">Regisztráció</button>`}
+${r?"":`<button class="chip" style="margin-top:10px;width:100%" data-a="forgot">Elfelejtett jelszó?</button>`}</div>`}
+async function afterLogin(id){const adm=me.email==CFG.admin.toLowerCase();if(S.lt=="admin"&&!adm){tok=null;me=null;RT=null;throw new Error("Ez nem az admin fiók.")}
+let pr=null;try{pr=(await rest("profiles","?user_id=eq."+me.id))[0]}catch(e){}
+if(pr&&pr.status=="deleted"){tok=null;me=null;RT=null;throw new Error("Ez a profil le van tiltva. Kérd az admint a helyreállításhoz.")}
+if(pr&&pr.username.toLowerCase()!=id.toLowerCase()){tok=null;me=null;RT=null;throw new Error("A felhasználónév nem tartozik ehhez az e-mail címhez.")}
+if(!pr){try{await ins("profiles",{user_id:me.id,username:id,email:me.email})}catch(e){}}
+S.un=pr?pr.username:id;S.role=adm?"admin":"user";S.view=adm?"prods":"shop";try{localStorage.setItem("lu",id);localStorage.setItem("le",me.email)}catch(e){}persist();await loadAll();render()}
+async function demoIn(k){B("Egy pillanat…");try{const adm=k=="admin";S.lt=adm?"admin":"user";tok="demo";RT="rt_demo";EXP=Date.now()+864e5;me=adm?{id:"u_admin@demo.hu",email:"admin@demo.hu"}:{id:"u_vasarlo@demo.hu",email:"vasarlo@demo.hu"};await afterLogin(adm?"admin":"vasarlo")}catch(e){alert(msg(e))}B()}
+async function go(){const un=$("#un").value.trim(),em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value;if(!un||!em.includes("@")||pw.length<6)return alert("Add meg a felhasználónevet, az e-mail címet és a jelszót (min. 6 karakter).");B("Egy pillanat…");
+try{await auth(0,em,pw);await afterLogin(un)}catch(e){alert(/Invalid login/i.test(e.message)?"Hibás e-mail cím vagy jelszó.":msg(e))}B()}
+async function reg(){const un=$("#un").value.trim(),em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value;if(!/^[\w.-]{3,20}$/.test(un))return alert("A felhasználónév 3–20 karakter (betű, szám, . _ -).");if(!em.includes("@")||pw.length<6)return alert("Adj meg érvényes e-mail címet és min. 6 karakteres jelszót.");B("Regisztráció…");
+try{if(await lookup(un))throw new Error("Ez a felhasználónév már foglalt.");await auth(1,em,pw);await ins("profiles",{user_id:me.id,username:un,email:em});await afterLogin(un)}catch(e){alert(msg(e))}B()}
+async function forgot(){const id=((($("#em")||{}).value||"")||(($("#un")||{}).value||"")).trim();if(!id)return alert("Írd be a felhasználóneved vagy az e-mail címed.");B("Küldés…");
+try{const em=await lookup(id);if(!em)throw new Error("Nincs ilyen felhasználó.");await api("/auth/v1/recover",{method:"POST",headers:J,body:JSON.stringify({email:em})});alert("Elküldtük a jelszó-visszaállító e-mailt."+(CFG.demo?" (Teszt módban nem megy ki valódi e-mail.)":""))}catch(e){alert(msg(e))}B()}
+function newPw(){$("#app").innerHTML=`<div class="cen"><h1>🔑</h1><h2>Új jelszó megadása</h2><input id="np1" type="password" placeholder="Új jelszó (min. 6 karakter)" autocomplete="new-password"><button class="btn" style="margin-top:12px" data-a="setpw">Mentés</button></div>`}
+async function setpw(){const p=$("#np1").value;if(p.length<6)return alert("Legalább 6 karakter kell.");B("Mentés…");try{await api("/auth/v1/user",{method:"PUT",headers:J,body:JSON.stringify({password:p})});tok=null;alert("A jelszó megváltozott. Most beléphetsz.");S.lt="user";login()}catch(e){alert(msg(e))}B()}
+async function loadSales(){try{db.sales=await rest("sales","?select=*&order=d.desc")}catch(e){db.sales=[];alert("A statisztika táblája nem érhető el – futtasd le az update-3.sql-t.")}}
+const PER={"0":"Ma","7":"Utolsó 7 nap","30":"Utolsó 30 nap","365":"Utolsó 1 év",all:"Összes"},GRP={item:"Termék",cat:"Kategória",day:"Nap",month:"Hónap",buyer:"Vásárló",ship:"Átvétel módja"};
+function aStats(){const st=S.st||(S.st={per:"30",grp:"item"}),cut=st.per=="all"?0:st.per=="0"?new Date().setHours(0,0,0,0):Date.now()-st.per*864e5;
+const rows=(db.sales||[]).filter(x=>+new Date(x.d)>=cut),rev=rows.reduce((a,x)=>a+ +x.total,0),qty=rows.reduce((a,x)=>a+ +x.qty,0),ords=new Set(rows.map(x=>x.order_id)).size;
+const key=x=>({item:x.item,cat:x.cat||"—",day:new Date(x.d).toISOString().slice(0,10),month:new Date(x.d).toISOString().slice(0,7),buyer:x.buyer||"—",ship:x.ship||"—"})[st.grp],g={};
+rows.forEach(x=>{const k=key(x),o=g[k]||(g[k]={q:0,t:0});o.q+=+x.qty;o.t+=+x.total});
+const list=Object.entries(g).sort((a,b)=>["day","month"].includes(st.grp)?(a[0]<b[0]?1:-1):b[1].t-a[1].t);
+S.stIds=rows.map(x=>x.id);
+S.stTxt="Statisztika – "+PER[st.per]+" – csoportosítás: "+GRP[st.grp]+"\nBevétel: "+ft(rev)+" · Eladott darab: "+qty+" · Rendelések: "+ords+" · Átlag/rendelés: "+ft(ords?rev/ords:0)+"\n"+list.map(([k,o])=>k+": "+o.q+" db · "+ft(o.t)).join("\n");
+const sel=(k,O)=>`<select data-st="${k}" style="margin-bottom:8px">${Object.entries(O).map(([v,l])=>`<option value="${v}" ${st[k]==v?"selected":""}>${l}</option>`).join("")}</select>`;
+const card=(l,v)=>`<div class="c" style="padding:12px"><small>${l}</small><b style="font-size:1.2em">${v}</b></div>`;
+return `<div class="w"><label>Időszak</label>${sel("per",PER)}<label>Csoportosítás</label>${sel("grp",GRP)}
+<div class="grid" style="margin:10px 0">${card("Bevétel",ft(rev))}${card("Eladott darab",qty)}${card("Rendelések",ords)}${card("Átlag / rendelés",ft(ords?rev/ords:0))}</div>
+${list.map(([k,o])=>`<div class="row"><div class="i"><b>${esc(k)}</b><small>${o.q} db</small></div><b>${ft(o.t)}</b></div>`).join("")||`<p style="text-align:center;color:var(--mut);padding:20px">Nincs eladás ebben az időszakban. Az adat az „✔ Elkelt” megjelöléskor keletkezik.</p>`}
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-a="stcopy">📋 Másolás</button><button class="btn d" data-a="stdel">🗑 Törlés</button></div></div>`}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);note("Kimásolva ✓")}catch(e){$("#dl").innerHTML=`<div class="ov" style="z-index:60;align-items:center;padding:20px"><div class="pn" style="border-radius:20px;max-width:420px"><p style="margin:0 0 8px">Jelöld ki és másold ki:</p><textarea id="ct" rows="9" readonly>${esc(t)}</textarea><button class="btn" style="margin-top:10px" id="cc">Bezár</button></div></div>`;$("#ct").select();$("#cc").onclick=()=>{$("#dl").innerHTML=""}}}
+async function stdel(){const ids=S.stIds||[];if(!ids.length)return alert("Nincs törölhető adat.");if(!await ask("Törlöd a megjelenített időszak "+ids.length+" eladási adatát? Ez nem vonható vissza."))return;B("Törlés…");
+try{for(let i=0;i<ids.length;i+=40)await del("sales","?id=in.("+ids.slice(i,i+40).join(",")+")");await loadSales();render();note("Statisztika törölve.")}catch(e){alert(msg(e))}B()}
+async function odel(id){if(!await ask("Törlöd ezt a teljesült rendelést? A statisztikában az eladás megmarad."))return;B("Törlés…");try{await del("orders","?id=eq."+id);await loadOrders();render();note("Rendelés törölve.")}catch(e){alert(msg(e))}B()}
+/* ---------- profilok (admin) ---------- */
+async function loadProfs(){try{db.profs=await rest("profiles","?select=*&order=created.desc")}catch(e){db.profs=[]}}
+function aProfs(){return `<div class="w">${(db.profs||[]).map(p=>{const ad=p.email==CFG.admin.toLowerCase(),off=p.status=="deleted";return `<div class="row" style="display:block;${off?"opacity:.6":""}"><b>${esc(p.username)}</b> ${ad?"<small>(admin)</small>":""} ${off?"<small>(letiltva)</small>":""}<br><small>${esc(p.email)}</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn s g" data-a="pwmail" data-v="${esc(p.email)}">📧 Jelszó e-mail</button>${ad?"":`<button class="btn s g" data-a="ptog" data-v="${p.user_id}">${off?"♻ Helyreállítás":"⛔ Letiltás"}</button><button class="btn s d" data-a="pdel" data-v="${p.user_id}">🗑 Végleges törlés</button>`}</div></div>`}).join("")||`<p style="text-align:center;color:var(--mut);padding:30px">Még nincs profil.</p>`}</div>`}
+async function pwmail(em){B("Küldés…");try{await api("/auth/v1/recover",{method:"POST",headers:J,body:JSON.stringify({email:em})});alert("Jelszó-visszaállító e-mail elküldve: "+em+(CFG.demo?" (teszt módban nem megy ki valódi e-mail)":""))}catch(e){alert(msg(e))}B()}
+async function ptog(id){const p=db.profs.find(x=>x.user_id==id),st=p.status=="deleted"?"active":"deleted";B("Mentés…");try{await patch("profiles","?user_id=eq."+id,{status:st});p.status=st;render()}catch(e){alert(msg(e))}B()}
+async function pdel(id){const p=db.profs.find(x=>x.user_id==id);if(!await ask("Véglegesen törlöd a(z) "+p.username+" profilt? Ez nem vonható vissza."))return;B("Törlés…");try{await api("/rest/v1/rpc/admin_delete_user",{method:"POST",headers:J,body:JSON.stringify({uid:id})});await loadProfs();render()}catch(e){alert(msg(e))}B()}
+/* ---------- vásárló ---------- */
+const stk=p=>{const n=parseInt(p.stock);return isNaN(n)?1:n};
+const cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0),sum=()=>Object.entries(S.cart).reduce((a,[i,q])=>a+q*(db.prods.find(p=>p.id==i)?.p||0),0);
+const IC={box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',chart:'<path d="M5 20v-9M12 20V4M19 20v-6M3 20h18"/>',bag:'<path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 016 0"/>',music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',refresh:'<path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/>',left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',play:'<path d="M8 5l11 7-11 7z"/>',mega:'<path d="M3 11v2l13 5V6z"/><path d="M19 9a4 4 0 010 6M6 14v5"/>'};
+const ico=(n,z=24)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+function hdr(){return `<header><span style="font-size:1.6em">${logo()}</span><b>${esc(db.th.name)}</b><small style="color:var(--mut)">${esc(S.un||"")}</small>${db.th.music&&db.th.music.type?`<button class="btn g s" data-a="mus" aria-label="Zene">${ico("music",20)}</button>`:""}<button class="btn g s" data-a="fs" aria-label="Teljes képernyő">${ico("full",20)}</button><button class="btn g s" data-a="rf" aria-label="Frissítés">${ico("refresh",20)}</button><button class="btn g s" data-a="out">Kilép</button></header>`}
+const avail=p=>stk(p)>0&&p.status!="foglalt";
+const gc=m=>m=="list"?"lst":"grid "+(m=="g3"?"g3":m=="big"?"big":"");
+function pcard(p,m){const st=p.status=="foglalt"?"Foglalt":stk(p)>0?stk(p)+" db készleten":"Elfogyott",inC=(S.cart[p.id]||0)>=stk(p),dis=!avail(p)||inC,lab=!avail(p)?(p.status=="foglalt"?"Foglalt":"Elfogyott"):inC?"Kosárban":"Kosárba";
+const btn=`<button class="btn ${m=="list"?"s":""}" data-a="add" data-v="${p.id}" ${dis?"disabled":""}>${lab}</button>`,vid=p.vid?`<button class="btn g s" data-a="vid" data-v="${p.id}">${ico("play",16)} Videó</button>`:"",z=p.img?`data-a="zoom" data-v="${p.img}"`:"";
+if(m=="list")return `<div class="row"><div class="th" ${z} ${bg(p.img)}>${p.img?"":ico("box",24)}</div><div class="i"><b>${esc(p.n)}</b><small>${st}</small><span class="pr">${ft(p.p)}</span></div><div style="display:flex;flex-direction:column;gap:6px">${vid}${btn}</div></div>`;
+return `<div class="c"><div class="im" ${z} ${bg(p.img)}>${p.img?"":ico("box",36)}</div><div class="t"><b>${esc(p.n)}</b>${m=="g3"?"":`<small>${esc(p.descr||"")}</small>`}<small>${st}</small><span class="pr">${ft(p.p)}</span>${vid}${btn}</div></div>`}
+const tcard=(x,m)=>{const a=`data-a="cat" data-v="${x.v}"`;if(m=="list")return `<div class="row" ${a}><div class="th" ${x.img?bg(x.img):""}>${x.img?"":ico("grid",24)}</div><div class="i"><b>${esc(x.n)}</b></div>${ico("right",20)}</div>`;return `<div class="c" ${a}><div class="im" ${x.img?bg(x.img):""}>${x.img?"":ico("grid",36)}</div><div class="t"><b>${esc(x.n)}</b></div></div>`};
+function goBack(){if(S.showAll)S.showAll=false;else if(S.q)S.q="";else if(S.cat=="*"||!S.cat)S.cat=null;else{const c=cn(S.cat);S.cat=c&&c.parent?c.parent:null}S.pg=0;render()}
+function shop(){if(S.cat&&S.cat!="*"&&!cn(S.cat)){S.cat=null;S.showAll=false}const m=S.vw.mode,q=S.q.trim().toLowerCase(),c=S.cat&&S.cat!="*"?cn(S.cat):null,isTop=!S.cat&&!q,subs=db.cats.filter(x=>(x.parent||null)==(c?c.id:null));
+const tiles=!q&&S.cat!="*"&&!S.showAll&&(isTop||(c&&subs.length));
+let h=`<div class="w"><input id="sq" type="search" placeholder="Keresés…" value="${esc(S.q)}">`;
+if(!isTop)h+=`<div style="display:flex;align-items:center;gap:8px;margin:10px 0"><button class="btn g s" data-a="back" aria-label="Vissza">${ico("left",20)}</button><b style="font-size:1.15em">${q?"Keresés":S.cat=="*"?"Összes termék":esc(label(c.id))+(S.showAll?" – összes":"")}</b></div>`;
+h+=`<div class="chips">${[["g2","Rács"],["g3","Sűrű"],["big","Nagy"],["list","Lista"]].map(([k,l])=>`<button class="chip ${m==k?"on":""}" data-a="vm" data-v="${k}">${l}</button>`).join("")}</div>`;
+if(tiles){const it=[...subs.map(x=>({v:x.id,n:x.n,img:x.img})),isTop?{v:"*",n:"Összes termék"}:{v:"all:"+c.id,n:"Minden ebben a kategóriában"}];return h+`<div class="${gc(m)}">${it.map(x=>tcard(x,m)).join("")}</div></div>`}
+const ids=c?(S.showAll?[c.id,...kids(c.id).map(x=>x.id)]:[c.id]):null;
+let l=db.prods.filter(p=>(!ids||ids.includes(p.cat))&&p.n.toLowerCase().includes(q));
+if(S.f.free)l=l.filter(avail);const mn=+S.f.min||0,mx=+S.f.max||Infinity;l=l.filter(p=>p.p>=mn&&p.p<=mx);
+const so=S.f.sort;l=[...l].sort((a,b)=>so=="asc"?a.p-b.p:so=="desc"?b.p-a.p:so=="az"?a.n.localeCompare(b.n,"hu"):0);
+const per=S.vw.per,np=Math.max(1,Math.ceil(l.length/per));S.pg=Math.max(0,Math.min(S.pg,np-1));
+h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button class="chip ${S.f.free?"on":""}" data-a="ffree">Csak szabad</button><select data-vw="sort" style="width:auto">${[["new","Legújabb"],["asc","Olcsóbb elöl"],["desc","Drágább elöl"],["az","Név (A–Z)"]].map(([k,t])=>`<option value="${k}" ${so==k?"selected":""}>${t}</option>`).join("")}</select><select data-vw="per" style="width:auto">${[6,12,24,48].map(n=>`<option value="${n}" ${n==per?"selected":""}>${n} / oldal</option>`).join("")}</select></div><div style="display:flex;gap:8px;margin-bottom:10px"><input data-vw="min" inputmode="numeric" placeholder="Min. ár (Ft)" value="${esc(S.f.min)}"><input data-vw="max" inputmode="numeric" placeholder="Max. ár (Ft)" value="${esc(S.f.max)}"></div>`;
+h+=l.length?`<div class="${gc(m)}">${l.slice(S.pg*per,(S.pg+1)*per).map(p=>pcard(p,m)).join("")}</div>`:`<p style="text-align:center;color:var(--mut);padding:30px">Nincs találat.</p>`;
+if(np>1)h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px"><button class="btn g s" data-a="pg" data-v="-1" ${S.pg==0?"disabled":""}>${ico("left",18)} Előző</button><b>${S.pg+1} / ${np}</b><button class="btn s" data-a="pg" data-v="1" ${S.pg>=np-1?"disabled":""}>Következő ${ico("right",18)}</button></div>`;
+return h+"</div>"}
+function cartM(){const it=Object.entries(S.cart).map(([i,q])=>({...db.prods.find(p=>p.id==i),q})).filter(x=>x.id);
+$("#md").innerHTML=`<div class="ov"><div class="pn"><h3 style="margin:0 0 10px">Kosár</h3>${it.length?it.map(x=>`<div class="row"><div class="th" ${bg(x.img)}></div><div class="i"><b>${esc(x.n)}</b><small>${ft(x.p*x.q)}</small></div><div class="q"><button data-a="dec" data-v="${x.id}">−</button><b>${x.q}</b><button data-a="add" data-v="${x.id}" data-k="1">+</button></div></div>`).join("")+`<div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.2em;margin:10px 0"><span>Összesen</span><span>${ft(sum())}</span></div><label>Átvétel módja</label><select id="os"><option value="Futár">🚚 Futár</option><option value="Személyes">🏬 Személyes átvétel</option></select><label>Telefonszám</label><input id="ot" type="tel"><div id="fa"><label>Szállítási cím (irányítószám, város, utca, házszám, emelet/ajtó)</label><textarea id="oa" rows="4" placeholder="pl. 1111 Budapest, Példa utca 1., 2. emelet 5."></textarea></div><label id="ml">Üzenet a futárnak</label><textarea id="om" rows="4" placeholder="pl. kapucsengő száma, mikor vagyok otthon…"></textarea><button class="btn" style="margin-top:12px" data-a="order">Megrendelem</button>`:`<p style="text-align:center;color:var(--mut)">A kosár üres.</p>`}<button class="btn g" style="margin-top:8px" data-a="mdx">Bezár</button></div></div>`}
+async function order(){const t=$("#ot").value.trim(),ship=$("#os").value,a=ship=="Futár"?$("#oa").value.trim():"",mm=$("#om").value.trim();if(!t||(ship=="Futár"&&!a))return alert("Add meg a telefonszámot, futárnál a szállítási címet is.");B("Rendelés küldése…");
+try{await loadAll();for(const[i,q]of Object.entries(S.cart)){const p=db.prods.find(x=>x.id==i);if(!p||p.status=="foglalt"||q>stk(p)){const n=p?p.n:"Egy termék";if(!p||p.status=="foglalt"||stk(p)<=0)delete S.cart[i];else S.cart[i]=stk(p);throw new Error("„"+n+"” már nincs ennyi darabban, a kosarad frissült.")}}await ins("orders",{id:uid(),user_id:me.id,u:me.email,t,a,ship,msg:mm,st:"Új",tot:sum(),it:Object.entries(S.cart).map(([i,q])=>{const p=db.prods.find(x=>x.id==i);return {id:i,n:p.n,p:p.p,q}})});S.cart={};$("#md").innerHTML=`<div class="ov"><div class="pn" style="text-align:center"><div style="font-size:64px">✅</div><h3>Köszönjük a rendelést!</h3><button class="btn" data-a="mdx">Rendben</button></div></div>`;render()}catch(e){alert("Sikertelen rendelés: "+msg(e))}B()}
+const STAT={"Futár":["Új","Folyamatban","Összekészítve","Feladva","Kézbesítve"],"Személyes":["Új","Folyamatban","Összekészítve","Átvehető","Átvették"]};
+const ordList=l=>l.length?l.map(o=>{const sh=o.ship||"Futár",ad=S.role=="admin";return `<div class="row" style="display:block"><b>${new Date(o.d).toLocaleString("hu-HU")}</b> · ${esc(o.u)}<br><small>${sh=="Futár"?"🚚 Futár":"🏬 Személyes átvétel"} · 📞 ${esc(o.t)}</small>${o.a?`<div style="white-space:pre-wrap;margin-top:4px">📍 ${esc(o.a)}</div>`:""}${o.msg?`<div style="white-space:pre-wrap;margin-top:4px;color:var(--mut)">💬 ${esc(o.msg)}</div>`:""}${(o.it||[]).map((i,x)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><span>${esc(i.n)} ×${i.q}</span>${ad?(i.sold?`<small>elkelt ✓</small>`:`<button class="btn s g" data-a="sold" data-id="${o.id}" data-v="${x}">✔ Elkelt</button>`):""}</div>`).join("")}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px"><b>${ft(o.tot)}</b>${ad&&(o.it||[]).length&&(o.it||[]).every(i=>i.sold)?`<button class="btn s d" data-a="odel" data-v="${o.id}">🗑 Törlés</button>`:""}${ad?`<select data-ord="${o.id}" style="width:auto">${STAT[sh].map(x=>`<option ${x==o.st?"selected":""}>${x}</option>`).join("")}</select>`:`<span class="pr">${esc(o.st)}</span>`}</div></div>`}).join(""):`<p style="text-align:center;color:var(--mut);padding:30px">Nincs rendelés.</p>`;
+async function sold(oid,idx){const o=db.orders.find(x=>x.id==oid),it=o.it[idx],p=db.prods.find(x=>x.id==it.id),left=p?stk(p)-it.q:0;if(!await ask(left>0?"Elkelt: a készlet "+left+" db-ra csökken. Mehet?":"Elkelt: a termék elfogyott, törlöd az appból és a tárhelyről is?"))return;B("Mentés…");
+try{await ins("sales",{id:uid(),order_id:o.id,item:it.n,cat:p?label(p.cat):"",qty:it.q,price:it.p,total:it.p*it.q,buyer:o.u,ship:o.ship||"Futár"});if(p){if(left>0)await patch("products","?id=eq."+p.id,{stock:String(left)});else{await rmImg(p.img);await rm(p.vid);await del("products","?id=eq."+p.id)}}it.sold=true;await patch("orders","?id=eq."+oid,{it:o.it});await loadAll();render();note(left>0?"Készlet frissítve: "+left+" db maradt.":"Elkelt – a termék törölve az appból és a tárhelyről.")}catch(e){alert("Hiba: "+msg(e))}B()}
+/* ---------- admin ---------- */
+function aProds(){return `<div class="w"><div class="ir"><button class="btn" data-a="np">＋ Új termék</button><button class="btn g" data-a="qp" style="width:auto;padding:0 14px">📷 Gyors</button></div><div style="margin-top:12px">${db.prods.map(p=>`<div class="row"><div class="th" ${bg(p.img)}>${p.img?"":"📦"}</div><div class="i"><b>${esc(p.n)}</b><small>${ft(p.p)} · ${stk(p)} db${p.status=="foglalt"?" · foglalt":""} · ${esc(label(p.cat))}</small></div><button class="btn s g" data-a="ep" data-v="${p.id}">✏️</button><button class="btn s d" data-a="dp" data-v="${p.id}">🗑</button></div>`).join("")||`<p style="text-align:center;color:var(--mut);padding:30px">Még nincs termék. Add hozzá az elsőt!</p>`}</div></div>`}
+function aCats(){const row=(c,sub)=>`<div class="row" style="${sub?"margin-left:24px":""}"><div class="th" ${bg(c.img)}>${c.img?"":"📂"}</div><div class="i"><b>${esc(c.n)}</b></div>${sub?"":`<button class="btn s g" data-a="nsub" data-v="${c.id}">＋Alk.</button>`}<button class="btn s g" data-a="ec" data-v="${c.id}">✏️</button><button class="btn s d" data-a="dc" data-v="${c.id}">🗑</button></div>`;
+return `<div class="w"><button class="btn" data-a="nc">＋ Új kategória / alkategória</button><div style="margin-top:12px">${topc().map(c=>row(c)+kids(c.id).map(k=>row(k,1)).join("")).join("")||`<p style="text-align:center;color:var(--mut);padding:30px">Még nincs kategória.</p>`}</div></div>`}
+function aDesign(){const t=db.th,m=t.music||{},c=t.c||{},pre=[["Világos","#0f766e","#f6f7f8","#14181b"],["Sötét","#2dd4bf","#101315","#eef1f3"],["Kék","#2563eb","#f4f7ff","#101828"],["Rózsa","#db2777","#fff5f8","#2a1520"],["Narancs","#ea580c","#fff8f1","#241a10"]];
+const mrow=(k,l,h,ac)=>{const p=k=="logoImg"?t.logoImg:(t[k]||{}).p;return `<label>${l}</label><small style="color:var(--mut)">${h}</small><div class="ir" style="margin-top:6px"><label class="btn g" style="display:flex;align-items:center;justify-content:center;margin:0;flex:1;width:auto">${p?"Csere":"Feltöltés"} tárhelyről<input type="file" accept="${ac}" hidden data-dm="${k}"></label>${p?`<button class="btn g" style="width:auto;padding:0 16px" data-a="dmx" data-v="${k}">✕</button>`:""}</div>`};
+const col=(k,l,d)=>`<label>${l}</label><input type="color" data-thc="${k}" value="${c[k]||d}">`;
+const opt=(O,cur)=>Object.entries(O).map(([v,l])=>`<option value="${v}" ${cur==v?"selected":""}>${l}</option>`).join("");
+return `<div class="w"><div class="chips">${pre.map(p=>`<button class="chip" data-a="pre" data-v="${p.slice(1).join(",")}">${p[0]}</button>`).join("")}</div>
+<label>Bolt neve</label><input data-th="name" value="${esc(t.name)}"><label>Logó (emoji, ha nincs feltöltött logó)</label><input data-th="logo" value="${esc(t.logo)}">
+${mrow("logoImg","Kis logó (kép vagy mozgókép)","Kép, GIF vagy videó. A kép automatikusan átméreteződik.","image/*,video/*")}
+${mrow("cover","Felső borítókép (kép vagy mozgókép)","A bolt tetején jelenik meg, a képernyő szélességéhez igazodik.","image/*,video/*")}
+${mrow("bgm","Háttér (kép vagy mozgókép)","Az egész app mögött látszik.","image/*,video/*")}
+<label>Háttér elhalványítása: ${t.bgOv??40}%</label><input type="range" min="0" max="90" data-th="bgOv" value="${t.bgOv??40}">
+${mrow("btnTex","Gomb textúra (kép vagy animált GIF/WebP)","A színes gombok hátterét cseréli le.","image/*")}
+<label>Gombok formája</label><select data-th="shape">${opt({round:"Lekerekített",pill:"Kerek (tabletta)",square:"Szögletes",cut:"Levágott sarok"},t.shape||"round")}</select>
+<label>Betűtípus</label><select data-th="font">${opt({sys:"Rendszer (alap)",serif:"Antikva",round:"Kerekített",mono:"Írógép",hand:"Kézírás",bold:"Vastag"},t.font||"sys")}</select>
+<h3>Színek</h3><label>Fő szín (gombok)</label><input type="color" data-th="pri" value="${t.pri}"><label>Háttérszín</label><input type="color" data-th="bg" value="${t.bg}"><label>Szövegszín</label><input type="color" data-th="tx" value="${t.tx}">
+${col("hd","Fejléc színe",t.bg)}${col("nv","Alsó menü színe",t.bg)}${col("cd","Kártyák színe","#ffffff")}${col("bt","Gombok szövege","#ffffff")}${col("pc","Árak színe",t.pri)}
+<button class="btn g" style="margin-top:10px" data-a="cres">Egyedi színek visszaállítása</button>
+<label>Lekerekítés: ${t.r}px</label><input type="range" min="0" max="28" data-th="r" value="${t.r}"><label>Betűméret: ${t.fs}px</label><input type="range" min="13" max="22" data-th="fs" value="${t.fs}">
+<h3>Zene / rádió</h3><small style="color:var(--mut)">Jelenleg: ${m.type=="file"?"fájl: "+esc(m.name):m.type=="radio"?"rádió":"nincs"}</small>
+<label class="btn g" style="display:flex;align-items:center;justify-content:center;margin-top:8px">Zenefájl tárhelyről<input type="file" accept="audio/*" hidden id="mf"></label>
+<label>Rádió stream URL (https)</label><div class="ir"><input id="ru" placeholder="https://..." value="${m.type=="radio"?esc(m.url):""}"><button class="btn" data-a="radio">OK</button></div><button class="btn g" style="margin-top:8px" data-a="musx">Zene kikapcsolása</button>
+<h3>Megosztás</h3><small style="color:var(--mut)">Ezt a linket küldd a vásárlóknak: automatikusan beállítja náluk az appot.</small><input readonly id="sl" value="${esc(shareLink())}" style="margin-top:6px"><button class="btn" style="margin-top:6px" data-a="cplink">Link másolása</button><button class="btn g" style="margin-top:8px" data-a="cfgdel">Kapcsolat törlése ezen az eszközön</button></div>`}
+/* ---------- hirdetések ---------- */
+const fill=(t,p)=>t.replace(/\{termék\}/g,p?p.n:"").replace(/\{ár\}/g,p?ft(p.p):"").replace(/\{link\}/g,shareLink());
+function adFill(){const t=db.tpl.find(x=>x.id==$("#adtp").value),p=db.prods.find(x=>x.id==$("#adp").value);$("#adt").value=t?fill(t.t,p):""}
+function adM(pid,tid){if(!db.tpl.length)return alert("Előbb hozz létre sablont a Hirdetés fülön.");const T=tid||db.tpl[0].id;$("#md").innerHTML=`<div class="ov"><div class="pn"><h3 style="margin:0 0 6px">Hirdetés megosztása</h3><label>Sablon</label><select id="adtp">${db.tpl.map(x=>`<option value="${x.id}" ${x.id==T?"selected":""}>${esc(x.n)}</option>`).join("")}</select><label>Termék (nem kötelező)</label><select id="adp"><option value="">— Nincs —</option>${db.prods.map(p=>`<option value="${p.id}" ${p.id==pid?"selected":""}>${esc(p.n)}</option>`).join("")}</select><label>Szöveg (szerkesztheted)</label><textarea id="adt" rows="7"></textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="btn g" data-a="adcp">Másolás</button><button class="btn" data-a="adsh">Megosztás</button></div><button class="btn g" style="margin-top:8px" data-a="mdx">Bezár</button></div></div>`;adFill()}
+async function adShare(){const t=$("#adt").value,p=db.prods.find(x=>x.id==$("#adp").value),d={text:t};
+try{if(p&&p.img){const b=CFG.demo?toBlob(pub(p.img)):await(await fetch(pub(p.img))).blob(),f=new File([b],"termek.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))d.files=[f]}}catch(e){}
+try{await navigator.share(d)}catch(e){if(e.name!="AbortError")await copyTxt(t)}}
+function tplM(id){const x=db.tpl.find(y=>y.id==id)||{n:"",t:""};S.tid=id;$("#md").innerHTML=`<div class="ov"><div class="pn"><h3 style="margin:0">${id?"Sablon szerkesztése":"Új sablon"}</h3><label>Sablon neve</label><input id="tn" value="${esc(x.n)}"><label>Szöveg</label><textarea id="tt" rows="8">${esc(x.t)}</textarea><small style="color:var(--mut)">Helyettesítők: {termék}, {ár}, {link}</small><button class="btn" style="margin-top:12px" data-a="tplsave">Mentés</button><button class="btn g" style="margin-top:8px" data-a="mdx">Mégse</button></div></div>`}
+async function tplSave(){const n=$("#tn").value.trim(),t=$("#tt").value;if(!n)return alert("Adj nevet a sablonnak.");if(S.tid){const x=db.tpl.find(y=>y.id==S.tid);x.n=n;x.t=t}else db.tpl.push({id:uid(),n,t});B("Mentés…");try{await ins("settings",{k:"tpl",v:db.tpl},1);$("#md").innerHTML="";render()}catch(e){alert(msg(e))}B()}
+async function tplDel(id){if(!await ask("Törlöd a sablont?"))return;db.tpl=db.tpl.filter(x=>x.id!=id);try{await ins("settings",{k:"tpl",v:db.tpl},1)}catch(e){alert(msg(e))}render()}
+function aAds(){return `<div class="w"><button class="btn" data-a="tplnew">＋ Új sablon</button><div style="margin-top:12px">${db.tpl.map(x=>`<div class="row" style="display:block"><b>${esc(x.n)}</b><div style="white-space:pre-wrap;color:var(--mut);font-size:.9em;margin:4px 0 8px;max-height:4.5em;overflow:hidden">${esc(x.t)}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" data-a="adn" data-v="${x.id}">Megosztás</button><button class="btn s g" data-a="tpled" data-v="${x.id}">Szerkesztés</button><button class="btn s d" data-a="tpldel" data-v="${x.id}">Törlés</button></div></div>`).join("")||`<p style="text-align:center;color:var(--mut);padding:30px">Még nincs sablon.</p>`}</div></div>`}
+async function setDM(key,f){B("Feltöltés…");try{const big=["cover","bgm"].includes(key),mv=f.type.startsWith("video/")||f.type=="image/gif"||f.type=="image/webp",old=key=="logoImg"?db.th.logoImg:(db.th[key]||{}).p;let p;
+if(mv){p="design/"+key+"-"+Date.now()+"."+((f.name.split(".").pop()||"bin").replace(/[^\w]/g,"").slice(0,5));await up(p,f)}
+else{const du=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)}),rz=await new Promise(r=>resize(du,big?1600:600,.8,r));p=await upImg("design",key,rz)}
+await rmImg(old);if(key=="logoImg")db.th.logoImg=p;else db.th[key]={p};await ins("settings",{k:"theme",v:db.th},1);theme();render()}catch(e){alert("Hiba: "+msg(e))}B()}
+function backAct(){if($("#dl").innerHTML){$("#dl").innerHTML="";return}if($("#pk").innerHTML){stopCam();$("#pk").innerHTML="";return}if($("#md").innerHTML){$("#md").innerHTML="";return}if(S.role=="user"&&S.view=="shop"&&(S.cat||S.q||S.showAll))return goBack();const home=S.role=="admin"?"prods":"shop";if(S.role&&S.view!=home){S.view=home;render()}}
+/* ---------- űrlapok ---------- */
+function rd(){const d=S.d;if(!d||!$("#fn"))return;d.n=$("#fn").value;if(d.k=="p"){d.p=$("#fp").value;d.descr=$("#fd").value;d.stock=$("#fs").value;d.status=$("#fst").value;d.cat=$("#fc").value}else d.parent=$("#fc").value}
+function pForm(){const d=S.d;$("#md").innerHTML=`<div class="ov"><div class="pn"><h3 style="margin:0">${d.new?"Új termék":"Termék szerkesztése"}</h3>
+<div class="pv" ${bgd(d)} style="margin-top:10px">${d.img||d.nimg?"":"Nincs kép"}</div><button class="btn g" style="margin-top:8px" data-a="img">📷 Kép: tárhely / fényképezés</button>
+<label class="btn g" style="display:flex;align-items:center;justify-content:center;margin-top:8px">🎬 Videó tárhelyről${d.vname?" ✔ "+esc(d.vname):""}<input id="vf" type="file" accept="video/*" hidden></label>${d.vname?`<button class="btn g" style="margin-top:6px" data-a="vdel">Videó eltávolítása</button>`:""}
+<label>Név</label><div class="ir"><input id="fn" value="${esc(d.n)}"></div>
+<label>Ár (Ft)</label><div class="ir"><input id="fp" inputmode="numeric" data-num="1" value="${esc(d.p)}"></div>
+<label>Kategória</label><select id="fc">${catOpts(d.cat)}</select>
+<label>Leírás</label><div class="ir"><textarea id="fd" rows="3">${esc(d.descr)}</textarea></div>
+<label>Állapot</label><select id="fst"><option value="">Szabad</option><option value="foglalt" ${d.status=="foglalt"?"selected":""}>Foglalt</option></select><label>Darabszám (db)</label><div class="ir"><input id="fs" inputmode="numeric" data-num="1" value="${esc(d.stock)}"></div>
+<button class="btn" style="margin-top:14px" data-a="sp">Mentés</button><button class="btn g" style="margin-top:8px" data-a="mdx">Mégse</button></div></div>`}
+function cForm(){const d=S.d;$("#md").innerHTML=`<div class="ov"><div class="pn"><h3 style="margin:0">${d.new?"Új kategória":"Kategória szerkesztése"}</h3>
+<div class="pv" ${bgd(d)} style="margin-top:10px">${d.img||d.nimg?"":"Nincs kép"}</div><button class="btn g" style="margin-top:8px" data-a="img">📷 Kép: tárhely / fényképezés</button>
+<label>Név</label><div class="ir"><input id="fn" value="${esc(d.n)}"></div>
+<label>Alkategóriánál válaszd ki a főkategóriát (üresen: ez maga főkategória)</label><select id="fc" ${kids(d.id).length?"disabled":""}><option value="">— Főkategória —</option>${topc().filter(c=>c.id!=d.id).map(c=>`<option value="${c.id}" ${c.id==d.parent?"selected":""}>${esc(c.n)}</option>`).join("")}</select>
+<button class="btn" style="margin-top:14px" data-a="sc">Mentés</button><button class="btn g" style="margin-top:8px" data-a="mdx">Mégse</button></div></div>`}
+const form=()=>S.d.k=="p"?pForm():cForm();
+const blank=k=>k=="p"?{k,new:1,id:uid(),n:"",p:"",descr:"",stock:"1",status:"",cat:"",img:"",vid:"",vname:""}:{k,new:1,id:uid(),n:"",parent:"",img:""};
+function newP(q){S.d=blank("p");if(q)pick(d=>{S.d.nimg=d;form()});else form()}
+async function sp(){rd();const d=S.d;if(!d.n.trim())return alert("A név kötelező.");B("Mentés és feltöltés…");
+try{let img=d.img,vid=d.vid,vname=d.vname;
+if(d.rmv)await rm(d.rmv);
+if(d.nimg){const p=await upImg("img",d.id,d.nimg);await rmImg(img);img=p}
+if(d.nvid){const f=d.nvid,p="vid/"+d.id+"-"+Date.now()+"-"+f.name.replace(/[^\w.]/g,"_");await up(p,f);await rm(vid);vid=p;vname=f.name}
+await ins("products",{id:d.id,n:d.n.trim(),p:+d.p||0,cat:d.cat||null,descr:d.descr||"",stock:String(isNaN(parseInt(d.stock))?1:Math.max(0,parseInt(d.stock))),img:img||null,vid:vid||null,vname:vname||null,status:d.status||null},1);
+$("#md").innerHTML="";await loadAll();render();B();if(d.new&&await ask("Készítsünk hozzá hirdetést (Facebook-megosztás)?"))adM(d.id)}catch(e){alert("Hiba: "+msg(e))}B()}
+async function sc(){rd();const d=S.d;if(!d.n.trim())return alert("A név kötelező.");B("Mentés…");
+try{let img=d.img;if(d.nimg){const p=await upImg("cat",d.id,d.nimg);await rmImg(img);img=p}
+await ins("categories",{id:d.id,n:d.n.trim(),parent:d.parent||null,img:img||null},1);$("#md").innerHTML="";await loadAll();render()}catch(e){alert("Hiba: "+msg(e))}B()}
+async function delProd(id){const p=db.prods.find(x=>x.id==id);if(!p||!await ask("Törlöd a terméket és a hozzá tartozó képet/videót a tárhelyről?"))return;B("Törlés…");
+try{await rmImg(p.img);await rm(p.vid);await del("products","?id=eq."+id);await loadAll();render()}catch(e){alert("Hiba: "+msg(e))}B()}
+async function delCat(id){if(!await ask("Törlöd a kategóriát, az alkategóriáit és azok képeit?"))return;B("Törlés…");
+try{const l=[cn(id),...kids(id)].filter(Boolean),ids=l.map(c=>c.id).join(",");for(const c of l)await rmImg(c.img);await patch("products","?cat=in.("+ids+")",{cat:null});await del("categories","?id=in.("+ids+")");await loadAll();render()}catch(e){alert("Hiba: "+msg(e))}B()}
+async function setMedia(kind,f){B("Feltöltés…");try{const m=db.th.music||{};const p="audio/music-"+Date.now()+"-"+f.name.replace(/[^\w.]/g,"_");await up(p,f);await rm(m.path);db.th.music={type:"file",path:p,name:f.name};au.pause();await ins("settings",{k:"theme",v:db.th},1);render()}catch(e){alert("Hiba: "+msg(e))}B()}
+async function setLogo(d){B("Feltöltés…");try{const p=await upImg("logo","logo",d);await rmImg(db.th.logoImg);db.th.logoImg=p;await ins("settings",{k:"theme",v:db.th},1);render()}catch(e){alert("Hiba: "+msg(e))}B()}
+/* ---------- fő render ---------- */
+function render(){if(!S.role)return login();const a=S.role=="admin",v=S.view;let b=a?{prods:aProds,cats:aCats,orders:()=>`<div class="w">${ordList(db.orders)}</div>`,design:aDesign,profs:aProfs,stats:aStats,ads:aAds}[v]():v=="orders"?`<div class="w">${ordList(db.orders)}</div>`:shop();
+const nav=a?[["prods","box","Termékek"],["cats","grid","Kategóriák"],["orders","receipt","Rendelések"],["ads","mega","Hirdetés"],["design","sliders","Design"],["profs","user","Profilok"],["stats","chart","Statisztika"]]:[["shop","bag","Bolt"],["orders","receipt","Rendeléseim"]];
+$("#app").innerHTML=hdr()+(!a&&v=="shop"?hero():"")+b+(!a&&v=="shop"&&cnt()?`<button class="btn fab" data-a="cart"><span>🛒 Kosár (${cnt()})</span><span>${ft(sum())}</span></button>`:`<nav class="nav">${nav.map(n=>`<button class="${v==n[0]?"on":""}" data-a="nv" data-v="${n[0]}">${ico(n[1])}<span>${n[2]}</span></button>`).join("")}</nav>`)}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,v=t.dataset.v,id=t.dataset.id;
+if(a=="lt"){S.lt=v;login()}else if(a=="demo2")demoIn(v);else if(a=="go")go();else if(a=="reg2")reg();else if(a=="forgot")forgot();else if(a=="setpw")setpw();else if(a=="pwmail")pwmail(v);else if(a=="odel")odel(v);else if(a=="stcopy")copyTxt(S.stTxt);else if(a=="stdel")stdel();else if(a=="ptog")ptog(v);else if(a=="pdel")pdel(v);
+else if(a=="out"){S.role=null;tok=null;me=null;RT=null;S.cart={};au.pause();try{localStorage.removeItem("sess")}catch(e){}render()}
+else if(a=="rf"){B("Frissítés…");try{await loadAll();await loadOrders()}catch(e){alert(msg(e))}B();render()}
+else if(a=="nv"){S.view=v;if(["orders","profs","stats"].includes(v)){B("Betöltés…");await({orders:loadOrders,profs:loadProfs,stats:loadSales}[v])();B()}render()}
+else if(a=="cat"){S.showAll=false;S.pg=0;if(v&&v.startsWith("all:")){S.cat=v.slice(4);S.showAll=true}else S.cat=v||null;S.q="";window.scrollTo(0,0);render()}
+else if(a=="back")goBack();
+else if(a=="vm"){S.vw.mode=v;saveVw();render()}
+else if(a=="pg"){S.pg+=+v;window.scrollTo(0,0);render()}
+else if(a=="ffree"){S.f.free=!S.f.free;S.pg=0;render()}
+else if(a=="fs"){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){alert("Ez a böngésző nem engedi a teljes képernyőt. Telepítsd az appot a kezdőképernyőre.")}}
+else if(a=="dmx"){const old=v=="logoImg"?db.th.logoImg:(db.th[v]||{}).p;B("Törlés…");try{await rmImg(old);if(v=="logoImg")db.th.logoImg="";else delete db.th[v];await ins("settings",{k:"theme",v:db.th},1);theme();render()}catch(e){alert(msg(e))}B()}
+else if(a=="cres"){db.th.c={};saveTheme();theme();render()}
+else if(a=="adn")adM(null,v);else if(a=="adsh")adShare();else if(a=="adcp")copyTxt($("#adt").value);else if(a=="tplnew")tplM(null);else if(a=="tpled")tplM(v);else if(a=="tpldel")tplDel(v);else if(a=="tplsave")tplSave();
+else if(a=="add"){const pp=db.prods.find(x=>x.id==v);if(!pp||pp.status=="foglalt"||(S.cart[v]||0)>=stk(pp)){if(t.dataset.k)alert("Több darab nincs készleten.");return}S.cart[v]=(S.cart[v]||0)+1;render();if(t.dataset.k)cartM()}
+else if(a=="dec"){if(--S.cart[v]<=0)delete S.cart[v];render();cartM()}else if(a=="cart")cartM();else if(a=="order")order();
+else if(a=="mdx"){$("#md").innerHTML=""}else if(a=="pkx"){stopCam();$("#pk").innerHTML=""}
+else if(a=="vid"){const p=db.prods.find(x=>x.id==v);$("#md").innerHTML=`<div class="ov"><div class="pn"><video controls autoplay playsinline src="${pub(p.vid)}"></video><button class="btn g" style="margin-top:8px" data-a="mdx">Bezár</button></div></div>`}
+else if(a=="flip"){S.fm=S.fm=="user"?"environment":"user";cam()}
+else if(a=="zoom"){$("#md").innerHTML=`<div class="ov" style="background:#000;align-items:stretch"><div class="zw"><img class="zi" data-a="zt" src="${pub(v)}"></div><button class="btn g s" data-a="mdx" style="position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px">✕</button></div>`}
+else if(a=="zt")t.classList.toggle("z");
+else if(a=="nsub"){S.d=blank("c");S.d.parent=v;form()}
+else if(a=="sold")sold(id,v);
+else if(a=="np")newP();else if(a=="qp")newP(1);
+else if(a=="ep"){S.d={...db.prods.find(p=>p.id==v),k:"p"};form()}else if(a=="dp")delProd(v);
+else if(a=="nc"){S.d=blank("c");form()}else if(a=="ec"){S.d={...cn(v),k:"c"};form()}else if(a=="dc")delCat(v);
+else if(a=="img"){rd();pick(d=>{S.d.nimg=d;form()})}else if(a=="cam")cam();else if(a=="snap")snap();
+else if(a=="vdel"){rd();S.d.rmv=S.d.vid||S.d.rmv;S.d.vid="";S.d.nvid=null;S.d.vname="";form()}
+else if(a=="sp")sp();else if(a=="sc")sc();
+else if(a=="logo")pick(setLogo);else if(a=="logox"){await rmImg(db.th.logoImg);db.th.logoImg="";saveTheme();render()}
+else if(a=="radio"){const u=$("#ru").value.trim();if(u){await rm((db.th.music||{}).path);db.th.music={type:"radio",url:u};saveTheme();render()}}
+else if(a=="musx"){await rm((db.th.music||{}).path);db.th.music={type:""};au.pause();saveTheme();render()}else if(a=="mus")toggleMus();
+else if(a=="demo"){localStorage.setItem("cfg",JSON.stringify({url:"https://demo.local",key:"demo-key-demo-key-demo",admin:"admin@demo.hu",demo:true}));location.reload()}
+else if(a=="cfgsave"){const c={url:$("#cu").value.trim().replace(/\/$/,""),key:$("#ck").value.trim(),admin:$("#ca").value.trim().toLowerCase()};if(!/^https:\/\/.+/.test(c.url)||c.key.length<20||!c.admin.includes("@"))return alert("Ellenőrizd a megadott adatokat.");localStorage.setItem("cfg",JSON.stringify(c));location.reload()}
+else if(a=="cplink"){const l=$("#sl").value;try{await navigator.clipboard.writeText(l);alert("Link kimásolva.")}catch(e){$("#sl").select()}}
+else if(a=="cfgdel"){if(await ask("Törlöd a kapcsolatot ezen az eszközön?")){localStorage.removeItem("cfg");localStorage.removeItem("sess");location.reload()}}
+else if(a=="pre"){const[p,b,x]=v.split(",");Object.assign(db.th,{pri:p,bg:b,tx:x});theme();saveTheme();render()}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.thc){(db.th.c=db.th.c||{})[t.dataset.thc]=t.value;theme()}if(t.dataset.th){const k=t.dataset.th;db.th[k]=["r","fs","bgOv"].includes(k)?+t.value:t.value;theme();if(k=="name"||k=="logo"){if(k=="logo")db.th.logoImg="";const h=document.querySelector("header");h&&(h.children[0].innerHTML=logo(),h.children[1].textContent=db.th.name)}}
+if(t.id=="sq"){S.q=t.value;S.pg=0;const p=t.selectionStart;render();const n=$("#sq");n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];if(t.dataset.thc){saveTheme();return}if(t.dataset.vw){const k=t.dataset.vw;if(k=="per"){S.vw.per=+t.value;saveVw()}else S.f[k]=t.value;S.pg=0;render();return}if(t.id=="adtp"||t.id=="adp"){adFill();return}if(t.id=="os"){const f=t.value=="Futár";$("#fa").style.display=f?"block":"none";$("#ml").textContent=f?"Üzenet a futárnak":"Üzenet (pl. mikor jössz érte, mikor tudod átvenni)";$("#om").placeholder=f?"pl. kapucsengő száma, mikor vagyok otthon…":"pl. holnap du. 5 óra körül jövök érte…";return}if(t.dataset.st){S.st[t.dataset.st]=t.value;render();return}if(t.dataset.ord){const o=db.orders.find(x=>x.id==t.dataset.ord);o.st=t.value;patch("orders","?id=eq."+o.id,{st:o.st}).then(()=>{B("Elmentve ✓");setTimeout(B,700)},er=>alert(msg(er)));return}if(t.dataset.th){saveTheme();if(["r","fs","bgOv"].includes(t.dataset.th))render()}
+if(!f)return;if(t.id=="mf")setMedia("m",f);if(t.dataset.dm)setDM(t.dataset.dm,f);if(t.id=="vf"){rd();S.d.nvid=f;S.d.vname=f.name;form()}});
+(async()=>{if(!CFG.url||!CFG.key){setup();return}
+const hp=new URLSearchParams(location.hash.slice(1));if(hp.get("type")=="recovery"&&hp.get("access_token")){tok=hp.get("access_token");history.replaceState(null,"",location.pathname);try{await loadAll()}catch(e){}newPw();return}
+try{const q=JSON.parse(localStorage.getItem("sess")||"null");if(q){tok=q.tok;me=q.me;RT=q.RT;EXP=q.EXP;S.un=q.un;if(EXP<Date.now()&&RT)await refresh();if(tok&&me){S.role=me.email==CFG.admin.toLowerCase()?"admin":"user";S.view=S.role=="admin"?"prods":"shop"}}}catch(e){tok=null;me=null;RT=null;S.role=null;try{localStorage.removeItem("sess")}catch(_){}}
+if(CFG.demo){try{for(const[k,v]of Object.entries(DBM.files))await idbw(k,v);await idbAll();localStorage.setItem("demodb",JSON.stringify({...DBM,files:{}}))}catch(e){}}
+history.pushState(null,"");window.addEventListener("popstate",()=>{history.pushState(null,"");backAct()});
+try{await loadAll()}catch(e){alert("Az adatbázis nem érhető el: "+msg(e))}render()})();
+</script></body></html>
